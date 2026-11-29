@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Plan de 4 Semanas — Brazo, Abdomen, Pecho y Cardio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6f1;
+  --card:#ffffff;
+  --surface:#e8ede4;
+  --border:#d7dfd1;
+  --ink:#15241b;
+  --ink2:#56655a;
+  --ink3:#93a28d;
+  --brazo:#c1440e;
+  --abdomen:#2f6690;
+  --pecho:#8e3b46;
+  --cardio:#c98a1a;
+  --dark-panel:#15241b;
+}
+:root[data-theme="dark"]{
+  --bg:#12181a;
+  --card:#1b2422;
+  --surface:#232e2b;
+  --border:#303d38;
+  --ink:#eef2ec;
+  --ink2:#b7c2b8;
+  --ink3:#7f9185;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12181a;
+    --card:#1b2422;
+    --surface:#232e2b;
+    --border:#303d38;
+    --ink:#eef2ec;
+    --ink2:#b7c2b8;
+    --ink3:#7f9185;
+  }
+}
+*{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--bg); color:var(--ink); font-family:'Inter', sans-serif;
+  min-height:100vh; padding-bottom:3rem; -webkit-font-smoothing:antialiased;
+  font-size:16px; overflow-x:hidden;
+}
+h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
+
+/* MASTHEAD */
+.masthead{ background:var(--dark-panel); color:#fff; padding:2.6rem 1.25rem; position:relative; overflow:hidden; }
+.masthead::before{ content:''; position:absolute; top:-60px; left:-40px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle, rgba(193,68,14,0.35), transparent 70%); }
+.masthead::after{ content:''; position:absolute; bottom:-80px; right:-60px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle, rgba(47,102,144,0.3), transparent 70%); }
+.mh-tag{ display:inline-block; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:rgba(255,255,255,0.45); background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); padding:0.35rem 0.8rem; border-radius:99px; margin-bottom:1rem; position:relative; }
+.masthead h1{ font-size:2.3rem; font-weight:700; line-height:1.05; position:relative; }
+.masthead p{ color:rgba(255,255,255,0.55); font-size:0.86rem; margin-top:0.7rem; max-width:46ch; line-height:1.6; position:relative; }
+.mh-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:0.6rem; margin-top:1.4rem; position:relative; }
+.mh-stat{ background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:0.6rem 0.4rem; text-align:center; }
+.mh-stat b{ display:block; font-size:1.15rem; }
+.mh-stat span{ display:block; font-size:0.56rem; text-transform:uppercase; letter-spacing:0.04em; color:rgba(255,255,255,0.4); margin-top:0.15rem; line-height:1.3; }
+
+/* WEEK TABS */
+.week-tabs{ position:sticky; top:0; z-index:50; background:var(--bg); display:flex; gap:0.5rem; padding:0.85rem 1.25rem; border-bottom:1.5px solid var(--border); overflow-x:auto; scrollbar-width:none; }
+.week-tabs::-webkit-scrollbar{ display:none; }
+.week-tab{ flex:1; min-width:135px; background:var(--card); border:1.5px solid var(--border); border-radius:13px; padding:0.55rem 0.75rem; cursor:pointer; text-align:left; transition:background .15s,border-color .15s,color .15s; }
+.week-tab .wt-n{ font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--ink3); }
+.week-tab b{ display:block; font-size:0.86rem; margin-top:0.1rem; }
+.week-tab.active{ color:#fff; }
+.week-tab.wt-brazo.active{ background:var(--brazo); border-color:var(--brazo); }
+.week-tab.wt-abdomen.active{ background:var(--abdomen); border-color:var(--abdomen); }
+.week-tab.wt-pecho.active{ background:var(--pecho); border-color:var(--pecho); }
+.week-tab.wt-cardio.active{ background:var(--cardio); border-color:var(--cardio); }
+.week-tab.active .wt-n{ color:rgba(255,255,255,0.65); }
+
+/* WEEK SECTIONS */
+.week-section{ display:none; }
+.week-section.active{ display:block; }
+.week-section.week-1{ --accent-current: var(--brazo); }
+.week-section.week-2{ --accent-current: var(--abdomen); }
+.week-section.week-3{ --accent-current: var(--pecho); }
+.week-section.week-4{ --accent-current: var(--cardio); }
+
+.week-head{ padding:1.3rem 1.25rem 0.5rem; display:flex; align-items:center; gap:1rem; max-width:640px; margin:0 auto; }
+.wh-icon{ width:52px; height:52px; border-radius:15px; background:var(--accent-current); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+.wh-text h2{ font-size:1.25rem; }
+.wh-text p{ font-size:0.82rem; color:var(--ink2); margin-top:0.2rem; line-height:1.5; }
+.wh-chips{ display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.5rem; }
+.chip{ font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; padding:0.25rem 0.6rem; border-radius:6px; background:var(--surface); color:var(--ink2); }
+.chip.chip-a{ background:color-mix(in srgb, var(--accent-current) 16%, white); color:var(--accent-current); }
+
+/* DAY TABS */
+.day-tabs{ display:flex; gap:0.5rem; padding:0.9rem 1.25rem; overflow-x:auto; max-width:640px; margin:0 auto; scrollbar-width:none; }
+.day-tabs::-webkit-scrollbar{ display:none; }
+.day-tab{ flex-shrink:0; background:var(--card); border:1.5px solid var(--border); border-radius:10px; padding:0.55rem 1rem; font-family:'Space Grotesk'; font-weight:700; font-size:0.8rem; cursor:pointer; color:var(--ink2); }
+.day-tab.active{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+/* DAY PANEL */
+.day-panel{ display:none; padding:0 1.25rem 0.5rem; max-width:640px; margin:0 auto; }
+.day-panel.active{ display:block; }
+
+/* WARMUP */
+.warmup{ background:var(--surface); border-radius:14px; padding:1rem 1.1rem; margin-bottom:1rem; border-left:4px solid var(--accent-current); }
+.wm-head{ font-family:'Space Grotesk'; font-size:0.66rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent-current); margin-bottom:0.6rem; }
+.wm-list{ display:flex; flex-direction:column; gap:0.4rem; }
+.wm-item{ font-size:0.84rem; color:var(--ink2); display:flex; gap:0.5rem; }
+.wm-item::before{ content:'→'; color:var(--accent-current); flex-shrink:0; font-weight:700; }
+
+/* PROGRESS */
+.progress-row{ display:flex; align-items:center; gap:10px; margin:0 0 1rem; }
+.progress-track{ flex:1; height:6px; background:var(--surface); border-radius:99px; overflow:hidden; }
+.progress-fill{ height:100%; background:var(--accent-current); width:0%; transition:width .3s ease; }
+.progress-label{ font-size:0.72rem; color:var(--ink3); flex:none; min-width:52px; text-align:right; font-weight:600; }
+
+/* EXERCISE CARD (ticket style) */
+.ex-card{ background:var(--card); border:1.5px solid var(--border); border-left:5px solid var(--accent-current); border-radius:14px; margin-bottom:0.75rem; overflow:hidden; }
+.ex-card.open{ box-shadow:0 4px 18px rgba(0,0,0,0.08); }
+.ex-top{ display:flex; align-items:flex-start; gap:0.8rem; padding:0.95rem 1rem; cursor:pointer; user-select:none; }
+.ex-num{ width:38px; height:38px; border-radius:10px; background:var(--surface); color:var(--accent-current); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:0.74rem; flex-shrink:0; }
+.ex-info{ flex:1; min-width:0; }
+.ex-name{ font-family:'Space Grotesk'; font-size:0.92rem; font-weight:700; line-height:1.3; }
+.ex-sub{ font-size:0.73rem; color:var(--ink3); margin-top:0.2rem; line-height:1.3; }
+.ex-pill{ background:var(--surface); border-radius:9px; padding:0.35rem 0.6rem; text-align:center; flex-shrink:0; min-width:48px; }
+.ep-main{ font-family:'Space Grotesk'; font-size:0.86rem; font-weight:700; color:var(--ink); line-height:1; }
+.ep-label{ font-size:0.52rem; color:var(--ink3); text-transform:uppercase; margin-top:0.12rem; }
+.ex-arrow{ font-size:0.68rem; color:var(--ink3); transition:transform .25s; margin-top:0.2rem; flex-shrink:0; }
+.ex-card.open .ex-arrow{ transform:rotate(180deg); }
+.ex-body{ display:none; padding:0 1rem 1rem; border-top:1.5px solid var(--border); }
+.ex-card.open .ex-body{ display:block; }
+.ex-how{ font-size:0.86rem; color:var(--ink2); line-height:1.7; padding-top:0.85rem; }
+.series-row{ display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.85rem; }
+.sp{ background:var(--surface); border-radius:9px; padding:0.4rem 0.75rem; font-size:0.78rem; font-weight:700; color:var(--ink); }
+.sp small{ display:block; font-size:0.56rem; font-weight:400; color:var(--ink3); text-transform:uppercase; margin-top:0.1rem; }
+.ex-tip{ margin-top:0.8rem; background:color-mix(in srgb, var(--accent-current) 8%, var(--card)); border-left:3px solid var(--accent-current); padding:0.65rem 0.85rem; border-radius:0 10px 10px 0; font-size:0.8rem; color:var(--ink2); line-height:1.55; }
+.ex-tip strong{ color:var(--ink); }
+.badge-nd{ display:inline-flex; background:var(--surface); color:var(--ink2); font-size:0.55rem; font-weight:700; text-transform:uppercase; padding:0.14rem 0.4rem; border-radius:4px; margin-left:0.3rem; vertical-align:middle; }
+
+/* CHECK BUTTON */
+.ex-check{ width:28px; height:28px; border-radius:8px; border:2px solid var(--border); background:transparent; cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; margin-top:0.15rem; }
+.ex-check svg{ width:14px; height:14px; opacity:0; }
+.ex-check.checked{ background:var(--accent-current); border-color:var(--accent-current); }
+.ex-check.checked svg{ opacity:1; }
+.ex-card.done{ opacity:0.58; }
+.ex-card.done .ex-name{ text-decoration:line-through; color:var(--ink3); }
+
+/* TIMER BUTTONS */
+.timer-row{ display:flex; gap:0.55rem; margin-top:0.8rem; flex-wrap:wrap; }
+.timer-btn{ flex:1; min-width:115px; background:var(--surface); border:1.5px solid var(--border); color:var(--ink); font-family:'Inter'; font-weight:700; font-size:0.78rem; padding:0.65rem; border-radius:9px; cursor:pointer; }
+.timer-btn.timer-active{ background:var(--accent-current); color:#fff; border-color:var(--accent-current); }
+.timer-btn-rest.timer-active{ background:var(--ink); border-color:var(--ink); }
+
+/* CIRCUIT */
+.circuit{ background:var(--dark-panel); border-radius:16px; padding:1.1rem 1.15rem; margin-bottom:1rem; color:#fff; }
+.ct-head{ font-family:'Space Grotesk'; font-size:0.98rem; font-weight:700; margin-bottom:0.2rem; }
+.ct-meta{ font-size:0.7rem; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:0.9rem; }
+.ct-items{ display:flex; flex-direction:column; gap:0.4rem; }
+.ct-row{ display:flex; align-items:center; justify-content:space-between; gap:0.6rem; background:rgba(255,255,255,0.08); padding:0.75rem 0.85rem; border-radius:10px; font-size:0.87rem; }
+.ct-row > span:first-child{ flex:1; min-width:0; }
+.ct-v{ font-family:'Space Grotesk'; font-size:0.84rem; font-weight:700; color:var(--accent-current); background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); padding:0.38rem 0.7rem; border-radius:8px; display:inline-flex; align-items:center; gap:0.3rem; cursor:pointer; flex-shrink:0; }
+.ct-v::before{ content:'▶'; font-size:0.5rem; }
+.ct-v.timer-active{ background:var(--accent-current); color:#fff; border-color:var(--accent-current); }
+.ct-v.timer-active::before{ content:'⏱'; }
+.ct-note{ font-size:0.7rem; color:rgba(255,255,255,0.3); margin-top:0.75rem; }
+
+/* INFO BOX */
+.info-box{ background:#fff7e6; border:1.5px solid #f0d78a; border-radius:14px; padding:1rem 1.1rem; margin-top:0.6rem; margin-bottom:1rem; font-size:0.82rem; color:#5a4400; line-height:1.6; }
+.info-box strong{ color:#3a2a00; }
+
+/* THEME TOGGLE */
+.theme-toggle{ position:fixed; bottom:18px; right:18px; z-index:60; background:var(--card); border:1.5px solid var(--border); color:var(--ink); border-radius:99px; padding:10px 14px; font-size:0.7rem; font-weight:700; cursor:pointer; font-family:'Inter'; box-shadow:0 4px 14px rgba(0,0,0,0.15); }
+
+@media (max-width:380px){
+  .masthead h1{ font-size:1.9rem; }
+  .week-tab{ min-width:115px; }
+}
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="mh-tag">🏠 En Casa · Solo Mancuernas · Nivel Intermedio</div>
+  <h1>Plan de 4 Semanas</h1>
+  <p>Brazo, abdomen, pecho y cardio quema-grasa, uno por semana. De lunes a viernes, con ejercicios variados pensados para notar resultados en al menos 2 meses de constancia.</p>
+  <div class="mh-stats">
+    <div class="mh-stat"><b>4</b><span>Semanas</span></div>
+    <div class="mh-stat"><b>5</b><span>Días/<br>semana</span></div>
+    <div class="mh-stat"><b>2+</b><span>Meses para<br>resultados</span></div>
+    <div class="mh-stat"><b>0</b><span>Barra para<br>colgarse</span></div>
+  </div>
+</header>
+
+<nav class="week-tabs" id="weekTabs">
+  <button class="week-tab wt-brazo active" data-week="week-1"><span class="wt-n">Semana 1</span><b>💪 Brazo</b></button>
+  <button class="week-tab wt-abdomen" data-week="week-2"><span class="wt-n">Semana 2</span><b>🔥 Abdomen</b></button>
+  <button class="week-tab wt-pecho" data-week="week-3"><span class="wt-n">Semana 3</span><b>🏋️ Pecho</b></button>
+  <button class="week-tab wt-cardio" data-week="week-4"><span class="wt-n">Semana 4</span><b>⚡ Cardio</b></button>
+</nav>
+
+<!-- ========================= SEMANA 1 — BRAZO ========================= -->
+<div class="week-section week-1 active" id="week-1">
+  <div class="week-head">
+    <div class="wh-icon">💪</div>
+    <div class="wh-text">
+      <h2>Semana 1 — Brazo Completo</h2>
+      <p>Bíceps, tríceps y antebrazo trabajados desde distintos ángulos para crecer y tonificar todo el brazo.</p>
+      <div class="wh-chips"><span class="chip chip-a">Solo mancuernas</span><span class="chip">Sin barra</span><span class="chip">35–40 min</span></div>
+    </div>
+  </div>
+  <div class="day-tabs" data-week="week-1">
+    <button class="day-tab active" data-day="w1-lun">Lunes</button>
+    <button class="day-tab" data-day="w1-mar">Martes</button>
+    <button class="day-tab" data-day="w1-mie">Miércoles</button>
+    <button class="day-tab" data-day="w1-jue">Jueves</button>
+    <button class="day-tab" data-day="w1-vie">Viernes</button>
+  </div>
+
+  <!-- LUNES: BICEPS -->
+  <div class="day-panel active" id="w1-lun">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 4 min</div><div class="wm-list">
+      <div class="wm-item">Círculos de brazos y muñecas, 30 seg c/u</div>
+      <div class="wm-item">Curl de bíceps sin peso x 15</div>
+      <div class="wm-item">Estiramiento de antebrazo, 20 seg c/lado</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">B1</div><div class="ex-info"><div class="ex-name">Curl de Bíceps con Mancuernas</div><div class="ex-sub">De pie · Bíceps completo</div></div><div class="ex-pill"><div class="ep-main">4×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">De pie, codos pegados al cuerpo y palmas hacia adelante. Sube las mancuernas hasta el hombro apretando el bíceps y baja lento, sin balancear el torso.</div>
+      <div class="series-row"><div class="sp">4<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">45 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Baja en 3 segundos — el descenso lento construye más músculo que la subida.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">B2</div><div class="ex-info"><div class="ex-name">Curl Martillo</div><div class="ex-sub">De pie · Bíceps y antebrazo</div></div><div class="ex-pill"><div class="ep-main">4×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Igual que el curl normal, pero con las palmas enfrentadas entre sí (como sosteniendo un martillo) durante todo el movimiento.</div>
+      <div class="series-row"><div class="sp">4<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">45 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Este agarre activa más el antebrazo que el curl tradicional.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">B3</div><div class="ex-info"><div class="ex-name">Curl Inclinado (apoyado en silla)</div><div class="ex-sub">Sentado o semi-reclinado · Bíceps largo</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Siéntate reclinado hacia atrás en una silla firme o en el suelo apoyado en un sillón. Deja los brazos colgando y haz el curl desde ahí: el estiramiento extra activa más el bíceps.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">40 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> No dejes que los codos se adelanten — deben quedarse atrás de tu torso.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">B4</div><div class="ex-info"><div class="ex-name">Curl Concentrado</div><div class="ex-sub">Sentado · Bíceps de pico</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">c/brazo</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Sentado, apoya el codo en la cara interna del muslo del mismo lado. Haz el curl despacio concentrándote solo en el bíceps, sin ayuda del hombro.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps c/brazo</small></div><div class="sp">40 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Aprieta fuerte arriba 1 segundo antes de bajar.</div></div>
+    </div>
+  </div>
+
+  <!-- MARTES: TRICEPS -->
+  <div class="day-panel" id="w1-mar">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 4 min</div><div class="wm-list">
+      <div class="wm-item">Círculos de hombros, 30 seg</div>
+      <div class="wm-item">Extensión de tríceps sin peso x 15</div>
+      <div class="wm-item">Estiramiento de tríceps, 20 seg c/lado</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">T1</div><div class="ex-info"><div class="ex-name">Press Francés con Mancuernas</div><div class="ex-sub">Acostado · Tríceps completo</div></div><div class="ex-pill"><div class="ep-main">4×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado boca arriba con una mancuerna en cada mano sobre el pecho, baja flexionando solo los codos hasta llevarlas cerca de la frente, y extiende de vuelta.</div>
+      <div class="series-row"><div class="sp">4<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">45 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Los codos apuntan al techo durante todo el ejercicio, sin abrirse.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">T2</div><div class="ex-info"><div class="ex-name">Patada de Tríceps (Kickback)</div><div class="ex-sub">Inclinado hacia adelante · Tríceps</div></div><div class="ex-pill"><div class="ep-main">4×12</div><div class="ep-label">c/brazo</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Inclina el torso hacia adelante, codo pegado a las costillas y brazo paralelo al piso. Extiende el antebrazo hacia atrás apretando el tríceps y regresa con control.</div>
+      <div class="series-row"><div class="sp">4<small>Series</small></div><div class="sp">12<small>Reps c/brazo</small></div><div class="sp">40 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> El codo no se mueve — solo el antebrazo hace el trabajo.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">T3</div><div class="ex-info"><div class="ex-name">Extensión de Tríceps sobre la Cabeza</div><div class="ex-sub">De pie o sentado · Tríceps largo</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Sostén una mancuerna con ambas manos detrás de la cabeza, codos apuntando al techo. Extiende los brazos hacia arriba y baja controlando el peso.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">45 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Mantén los codos cerca de la cabeza, sin abrirlos.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">T4</div><div class="ex-info"><div class="ex-name">Fondos en Silla <span class="badge-nd">Sin mancuernas</span></div><div class="ex-sub">Con silla firme · Tríceps</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Manos en el borde de la silla, piernas extendidas al frente. Baja flexionando los codos hacia atrás y empuja de vuelta arriba.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">50 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Codos hacia atrás, no hacia los lados, para cuidar el hombro.</div></div>
+    </div>
+  </div>
+
+  <!-- MIERCOLES: ANTEBRAZO + HOMBRO -->
+  <div class="day-panel" id="w1-mie">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Rotación de muñecas, 30 seg c/lado</div>
+      <div class="wm-item">Círculos de hombros, 30 seg</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">A1</div><div class="ex-info"><div class="ex-name">Curl de Muñeca (palma arriba)</div><div class="ex-sub">Sentado · Antebrazo flexor</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Sentado, antebrazo apoyado en el muslo con la palma hacia arriba y la mancuerna en la mano. Sube y baja la muñeca sin mover el antebrazo.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Usa poco peso — el movimiento es pequeño pero muy efectivo.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">A2</div><div class="ex-info"><div class="ex-name">Extensión de Muñeca (palma abajo)</div><div class="ex-sub">Sentado · Antebrazo extensor</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Mismo apoyo que el anterior, pero con la palma hacia abajo. Sube la muñeca contra la gravedad y baja con control.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Este ejercicio equilibra el antebrazo y previene molestias en la muñeca.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">A3</div><div class="ex-info"><div class="ex-name">Press Militar con Mancuernas</div><div class="ex-sub">De pie o sentado · Hombro (apoyo del brazo)</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Mancuernas a la altura de los hombros, empuja hacia arriba hasta extender los brazos sin arquear la espalda baja, y baja con control.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">45 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Aprieta el abdomen para no arquear la zona lumbar.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">A4</div><div class="ex-info"><div class="ex-name">Elevaciones Laterales</div><div class="ex-sub">De pie · Hombro lateral</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">De pie con una mancuerna en cada mano a los lados, sube los brazos hasta la altura de los hombros con un ligero codo flexionado, y baja despacio.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> No subas más arriba del hombro — evita tensionar el cuello.</div></div>
+    </div>
+  </div>
+
+  <!-- JUEVES: SUPERSERIES -->
+  <div class="day-panel" id="w1-jue">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 4 min</div><div class="wm-list">
+      <div class="wm-item">Círculos de brazos, 30 seg</div>
+      <div class="wm-item">Curl y extensión sin peso x 12 c/u</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">C1</div><div class="ex-info"><div class="ex-name">Superserie: Curl + Extensión Overhead</div><div class="ex-sub">Bíceps y tríceps sin descanso entre ambos</div></div><div class="ex-pill"><div class="ep-main">4×12</div><div class="ep-label">c/u</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Haz 12 curls de bíceps y, sin descansar, 12 extensiones de tríceps sobre la cabeza. Esa es una ronda. Descansa después de completar ambos ejercicios.</div>
+      <div class="series-row"><div class="sp">4<small>Rondas</small></div><div class="sp">12<small>Reps c/u</small></div><div class="sp">50 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Trabajar bíceps y tríceps juntos aumenta el flujo de sangre al brazo completo.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">C2</div><div class="ex-info"><div class="ex-name">Superserie: Martillo + Patada de Tríceps</div><div class="ex-sub">Antebrazo-bíceps y tríceps combinados</div></div><div class="ex-pill"><div class="ep-main">4×12</div><div class="ep-label">c/u</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">12 curl martillo seguidos de 12 patadas de tríceps por lado, sin descanso entre ambos. Completa la ronda y entonces descansa.</div>
+      <div class="series-row"><div class="sp">4<small>Rondas</small></div><div class="sp">12<small>Reps c/u</small></div><div class="sp">50 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Si te cansas mucho, usa una mancuerna más ligera en la segunda mitad de la ronda.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">C3</div><div class="ex-info"><div class="ex-name">Curl 21s</div><div class="ex-sub">De pie · Bíceps por rangos</div></div><div class="ex-pill"><div class="ep-main">2×21</div><div class="ep-label">reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">7 repeticiones solo en la mitad baja del curl, 7 solo en la mitad alta, y 7 de rango completo — sin soltar el peso entre bloques. Son 21 repeticiones en total por serie.</div>
+      <div class="series-row"><div class="sp">2<small>Series</small></div><div class="sp">21<small>Reps</small></div><div class="sp">60 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Usa un peso más ligero que tu curl normal — este ejercicio quema mucho por la falta de descanso dentro de la serie.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">C4</div><div class="ex-info"><div class="ex-name">Fondos en Silla <span class="badge-nd">Sin mancuernas</span></div><div class="ex-sub">Con silla firme · Tríceps</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Manos en el borde de la silla, piernas extendidas. Baja flexionando los codos hacia atrás y empuja de vuelta arriba.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">50 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Cierra el día con control — ya acumulaste mucho volumen en bíceps y tríceps hoy.</div></div>
+    </div>
+  </div>
+
+  <!-- VIERNES: CIRCUITO -->
+  <div class="day-panel" id="w1-vie">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Círculos de brazos y muñecas, 1 min</div>
+      <div class="wm-item">Curl y extensión sin peso x 10 c/u</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">F1</div><div class="ex-info"><div class="ex-name">Superserie de Muñeca</div><div class="ex-sub">Curl + extensión de muñeca · Antebrazo</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">c/u</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">15 curls de muñeca seguidos de 15 extensiones de muñeca, sin soltar la mancuerna entre ambos. Cambia de brazo si lo necesitas y descansa después de la ronda completa.</div>
+      <div class="series-row"><div class="sp">3<small>Rondas</small></div><div class="sp">15<small>Reps c/u</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Un antebrazo fuerte mejora tu agarre en todos los demás ejercicios de brazo.</div></div>
+    </div>
+    <div class="circuit">
+      <div class="ct-head">🔥 Circuito de Brazo Completo</div>
+      <div class="ct-meta">4 rondas · descansa 45s entre ejercicios</div>
+      <div class="ct-items">
+        <div class="ct-row"><span>Curl de bíceps — 12 reps</span><span class="ct-v">45 seg</span></div>
+        <div class="ct-row"><span>Press francés — 12 reps</span><span class="ct-v">45 seg</span></div>
+        <div class="ct-row"><span>Curl martillo — 12 reps</span><span class="ct-v">45 seg</span></div>
+        <div class="ct-row"><span>Patada de tríceps — 12 reps</span><span class="ct-v">45 seg</span></div>
+      </div>
+      <div class="ct-note">Haz cada ejercicio al tiempo marcado (o hasta completar las reps) y descansa antes del siguiente.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= SEMANA 2 — ABDOMEN ========================= -->
+<div class="week-section week-2" id="week-2">
+  <div class="week-head">
+    <div class="wh-icon">🔥</div>
+    <div class="wh-text">
+      <h2>Semana 2 — Abdomen Completo</h2>
+      <p>Abdomen superior, inferior, oblicuos y core profundo, trabajados en días distintos para una zona media fuerte y definida.</p>
+      <div class="wh-chips"><span class="chip chip-a">Sin equipo (algunos con mancuerna)</span><span class="chip">30–35 min</span></div>
+    </div>
+  </div>
+  <div class="day-tabs" data-week="week-2">
+    <button class="day-tab active" data-day="w2-lun">Lunes</button>
+    <button class="day-tab" data-day="w2-mar">Martes</button>
+    <button class="day-tab" data-day="w2-mie">Miércoles</button>
+    <button class="day-tab" data-day="w2-jue">Jueves</button>
+    <button class="day-tab" data-day="w2-vie">Viernes</button>
+  </div>
+
+  <!-- LUNES: ABDOMEN SUPERIOR -->
+  <div class="day-panel active" id="w2-lun">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Trote suave en el lugar, 1 min</div>
+      <div class="wm-item">Rotación de tronco, 30 seg</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">S1</div><div class="ex-info"><div class="ex-name">Crunch Abdominal</div><div class="ex-sub">En suelo · Abdomen superior</div></div><div class="ex-pill"><div class="ep-main">4×20</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado con rodillas dobladas, sube los hombros del piso contrayendo el abdomen y baja con control, sin tirar del cuello con las manos.</div>
+      <div class="series-row"><div class="sp">4<small>Series</small></div><div class="sp">20<small>Reps</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Sube solo con el abdomen — la fuerza no viene del cuello.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">S2</div><div class="ex-info"><div class="ex-name">Crunch con Mancuerna en el Pecho</div><div class="ex-sub">En suelo · Abdomen superior con peso</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Igual que el crunch normal, pero sostén una mancuerna contra el pecho con ambas manos para añadir resistencia.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Usa un peso ligero al inicio — la técnica importa más que el peso aquí.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">S3</div><div class="ex-info"><div class="ex-name">Toe Touch Crunch</div><div class="ex-sub">En suelo · Abdomen superior</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado con piernas rectas hacia arriba, sube el torso tratando de tocar las puntas de los pies con las manos, y baja con control.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> No importa si no llegas a tocar los pies — el esfuerzo de subir ya trabaja el abdomen.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">S4</div><div class="ex-info"><div class="ex-name">Plancha</div><div class="ex-sub">Isométrico · Core completo</div></div><div class="ex-pill"><div class="ep-main">3×40s</div><div class="ep-label">series</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Apoyado en antebrazos y puntas de pie, mantén el cuerpo en línea recta desde la cabeza hasta los talones.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">40 seg<small>Duración</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> No dejes que la cadera suba ni baje — línea recta todo el tiempo.</div></div>
+    </div>
+  </div>
+
+  <!-- MARTES: ABDOMEN INFERIOR -->
+  <div class="day-panel" id="w2-mar">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Trote suave en el lugar, 1 min</div>
+      <div class="wm-item">Elevación de rodillas lenta x 12</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">I1</div><div class="ex-info"><div class="ex-name">Elevación de Piernas</div><div class="ex-sub">En suelo · Abdomen inferior</div></div><div class="ex-pill"><div class="ep-main">4×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado boca arriba con las manos bajo la cadera, sube las piernas rectas hasta 90° y baja despacio sin dejar que la espalda se despegue del piso.</div>
+      <div class="series-row"><div class="sp">4<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Si sientes la espalda baja, dobla un poco las rodillas.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">I2</div><div class="ex-info"><div class="ex-name">Elevación de Piernas con Giro</div><div class="ex-sub">En suelo · Abdomen inferior y oblicuos</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Igual que la elevación de piernas, pero al subir llévalas ligeramente hacia un lado, alternando. Esto suma trabajo de oblicuos.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Movimiento controlado — no uses impulso para girar las piernas.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">I3</div><div class="ex-info"><div class="ex-name">Reverse Crunch</div><div class="ex-sub">En suelo · Abdomen inferior</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado con rodillas dobladas hacia el pecho, usa el abdomen para llevar las rodillas un poco más hacia el pecho levantando ligeramente la cadera del piso.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> El movimiento es pequeño — enfócate en apretar el abdomen, no en balancear las piernas.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">I4</div><div class="ex-info"><div class="ex-name">Plancha con Elevación de Piernas Alternada</div><div class="ex-sub">Posición de plancha · Core e inferior</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">c/lado</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">En plancha sobre antebrazos, levanta una pierna recta unos centímetros del piso, bájala y alterna con la otra, manteniendo la cadera estable.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps c/lado</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Si la cadera se mueve mucho, levanta la pierna menos alto.</div></div>
+    </div>
+  </div>
+
+  <!-- MIERCOLES: OBLICUOS -->
+  <div class="day-panel" id="w2-mie">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Rotación de tronco, 1 min</div>
+      <div class="wm-item">Trote suave en el lugar, 1 min</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">O1</div><div class="ex-info"><div class="ex-name">Russian Twist con Mancuerna</div><div class="ex-sub">Sentado · Oblicuos</div></div><div class="ex-pill"><div class="ep-main">4×20</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Sentado con el torso inclinado hacia atrás, sostén la mancuerna con ambas manos y gira de lado a lado tocando el piso junto a la cadera.</div>
+      <div class="series-row"><div class="sp">4<small>Series</small></div><div class="sp">20<small>Reps</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Apoya los pies en el piso si necesitas más estabilidad.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">O2</div><div class="ex-info"><div class="ex-name">Bicicleta (Bicycle Crunch)</div><div class="ex-sub">En suelo · Oblicuos</div></div><div class="ex-pill"><div class="ep-main">4×20</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Manos detrás de la cabeza, lleva el codo hacia la rodilla contraria mientras extiendes la otra pierna, alternando lados con un giro desde el torso.</div>
+      <div class="series-row"><div class="sp">4<small>Series</small></div><div class="sp">20<small>Reps</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Movimiento lento y controlado — no jales del cuello con las manos.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">O3</div><div class="ex-info"><div class="ex-name">Plancha Lateral con Elevación de Cadera</div><div class="ex-sub">De lado · Oblicuos</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">c/lado</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">En plancha lateral apoyado en un antebrazo, baja la cadera casi hasta el piso y súbela de nuevo, repitiendo el movimiento antes de cambiar de lado.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps c/lado</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Apila los pies o adelanta uno para más estabilidad.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">O4</div><div class="ex-info"><div class="ex-name">Leñador con Mancuerna (Wood Chopper)</div><div class="ex-sub">De pie · Oblicuos rotacionales</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">c/lado</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">De pie, sostén una mancuerna con ambas manos arriba de un hombro y llévala en diagonal hacia la cadera contraria, girando el torso como si cortaras leña.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps c/lado</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> El giro sale de la cadera y el torso, no solo de los brazos.</div></div>
+    </div>
+  </div>
+
+  <!-- JUEVES: CORE PROFUNDO -->
+  <div class="day-panel" id="w2-jue">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Respiración profunda abdominal, 1 min</div>
+      <div class="wm-item">Gato-camello x 10</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">D1</div><div class="ex-info"><div class="ex-name">Dead Bug</div><div class="ex-sub">Boca arriba · Core profundo</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">c/lado</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado boca arriba, brazos y piernas arriba formando 90°. Baja un brazo y la pierna contraria casi hasta el piso sin que la espalda baja se despegue, y regresa. Alterna lados.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps c/lado</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Si la espalda baja se despega del piso, reduce el rango de movimiento.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">D2</div><div class="ex-info"><div class="ex-name">Bird Dog</div><div class="ex-sub">En cuatro apoyos · Core y espalda baja</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">c/lado</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">En cuatro apoyos, extiende un brazo y la pierna contraria al mismo tiempo manteniendo la cadera y hombros nivelados. Alterna lados con control.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps c/lado</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> La cadera no debe girar — imagina un vaso de agua equilibrado en tu espalda baja.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">D3</div><div class="ex-info"><div class="ex-name">Hollow Hold</div><div class="ex-sub">Isométrico · Core completo</div></div><div class="ex-pill"><div class="ep-main">3×20s</div><div class="ep-label">series</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado boca arriba, levanta hombros y piernas del piso formando una ligera "V", brazos extendidos hacia atrás o a los lados, espalda baja pegada al suelo.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">20 seg<small>Duración</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Si es muy difícil, mantén las rodillas dobladas y los pies cerca del piso.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">D4</div><div class="ex-info"><div class="ex-name">Plancha con Toque de Hombro</div><div class="ex-sub">Posición de plancha · Core y estabilidad</div></div><div class="ex-pill"><div class="ep-main">3×20</div><div class="ep-label">toques</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">En plancha alta, lleva una mano a tocar el hombro contrario y regresa al apoyo, alternando lados sin mover mucho la cadera.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">20<small>Toques</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Abre un poco más los pies si te cuesta mantener la cadera quieta.</div></div>
+    </div>
+  </div>
+
+  <!-- VIERNES: CIRCUITO -->
+  <div class="day-panel" id="w2-vie">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Trote suave en el lugar, 1 min</div>
+      <div class="wm-item">Rotación de tronco, 30 seg</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">P1</div><div class="ex-info"><div class="ex-name">Dead Bug (repaso)</div><div class="ex-sub">Boca arriba · Core profundo</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">c/lado</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Brazos y piernas arriba a 90°. Baja un brazo y la pierna contraria sin despegar la espalda baja del piso, y regresa. Alterna lados.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps c/lado</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Haz este ejercicio con calma antes del circuito para activar bien el core.</div></div>
+    </div>
+    <div class="circuit">
+      <div class="ct-head">🔥 Circuito de Abdomen Completo</div>
+      <div class="ct-meta">4 rondas · descansa 45s entre ejercicios</div>
+      <div class="ct-items">
+        <div class="ct-row"><span>Crunch abdominal — 20 reps</span><span class="ct-v">35 seg</span></div>
+        <div class="ct-row"><span>Elevación de piernas — 15 reps</span><span class="ct-v">35 seg</span></div>
+        <div class="ct-row"><span>Russian twist — 20 reps</span><span class="ct-v">35 seg</span></div>
+        <div class="ct-row"><span>Plancha</span><span class="ct-v">30 seg</span></div>
+      </div>
+      <div class="ct-note">Completa los 4 ejercicios seguidos y descansa un poco más entre rondas completas.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= SEMANA 3 — PECHO ========================= -->
+<div class="week-section week-3" id="week-3">
+  <div class="week-head">
+    <div class="wh-icon">🏋️</div>
+    <div class="wh-text">
+      <h2>Semana 3 — Pecho Completo</h2>
+      <p>Pecho plano, superior, interno y en conjunto con el tríceps, para desarrollar el pecho desde todos los ángulos.</p>
+      <div class="wh-chips"><span class="chip chip-a">Con mancuernas</span><span class="chip">40 min</span></div>
+    </div>
+  </div>
+  <div class="day-tabs" data-week="week-3">
+    <button class="day-tab active" data-day="w3-lun">Lunes</button>
+    <button class="day-tab" data-day="w3-mar">Martes</button>
+    <button class="day-tab" data-day="w3-mie">Miércoles</button>
+    <button class="day-tab" data-day="w3-jue">Jueves</button>
+    <button class="day-tab" data-day="w3-vie">Viernes</button>
+  </div>
+
+  <!-- LUNES: PECHO PLANO -->
+  <div class="day-panel active" id="w3-lun">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 4 min</div><div class="wm-list">
+      <div class="wm-item">Círculos de brazos, 30 seg</div>
+      <div class="wm-item">Flexiones lentas x 8</div>
+      <div class="wm-item">Apertura de pecho de pie, 30 seg</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">P1</div><div class="ex-info"><div class="ex-name">Press de Pecho con Mancuernas</div><div class="ex-sub">Tumbado · Pecho medio</div></div><div class="ex-pill"><div class="ep-main">4×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado boca arriba, mancuernas a la altura del pecho con los codos abiertos. Empuja las mancuernas hacia arriba hasta casi juntarlas y baja controlando el peso.</div>
+      <div class="series-row"><div class="sp">4<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">50 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> No bloquees el codo arriba del todo — así el pecho se mantiene en tensión.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">P2</div><div class="ex-info"><div class="ex-name">Flexiones de Pecho <span class="badge-nd">Sin mancuernas</span></div><div class="ex-sub">En suelo · Pecho y tríceps</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Manos un poco más anchas que los hombros, cuerpo en línea recta. Baja el pecho casi hasta el piso y empuja hacia arriba sin bloquear los codos del todo.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">45 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Si es muy difícil, apoya las rodillas en el piso manteniendo la misma línea recta en el torso.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">P3</div><div class="ex-info"><div class="ex-name">Aperturas en el Suelo</div><div class="ex-sub">Tumbado · Pecho interno y amplitud</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acuéstate con las mancuernas arriba y las palmas enfrentadas. Abre los brazos en arco hasta que casi toquen el suelo, sintiendo el estiramiento, y sube cerrando el movimiento.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">45 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Usa un peso ligero — el objetivo es sentir el estiramiento, no levantar mucho.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">P4</div><div class="ex-info"><div class="ex-name">Flexiones con Pausa (3s abajo)</div><div class="ex-sub">En suelo · Pecho bajo tensión</div></div><div class="ex-pill"><div class="ep-main">3×10</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Flexión normal, pero al bajar mantén la posición más baja 3 segundos antes de empujar hacia arriba.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">10<small>Reps</small></div><div class="sp">45 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> La pausa aumenta mucho la exigencia — está bien si haces menos repeticiones que en una flexión normal.</div></div>
+    </div>
+  </div>
+
+  <!-- MARTES: PECHO SUPERIOR -->
+  <div class="day-panel" id="w3-mar">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 4 min</div><div class="wm-list">
+      <div class="wm-item">Círculos de hombros, 30 seg</div>
+      <div class="wm-item">Flexiones inclinadas lentas x 8</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">U1</div><div class="ex-info"><div class="ex-name">Press Inclinado con Mancuernas</div><div class="ex-sub">Semi-sentado o con cojines · Pecho superior</div></div><div class="ex-pill"><div class="ep-main">4×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Recuéstate con la espalda apoyada en un ángulo inclinado (banco, cojines firmes o respaldo de sillón). Empuja las mancuernas hacia arriba y un poco hacia adelante, y baja controlando.</div>
+      <div class="series-row"><div class="sp">4<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">50 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Un ángulo de 30-45° activa mejor el pecho superior sin pasar a ser un press de hombro.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">U2</div><div class="ex-info"><div class="ex-name">Flexiones con Pies Elevados <span class="badge-nd">Sin mancuernas</span></div><div class="ex-sub">Pies en silla o escalón · Pecho superior</div></div><div class="ex-pill"><div class="ep-main">3×10</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Coloca los pies sobre una silla o escalón y las manos en el piso. Haz la flexión normal — la inclinación enfatiza la parte alta del pecho.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">10<small>Reps</small></div><div class="sp">45 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Entre más alto el apoyo de los pies, más difícil se vuelve el ejercicio.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">U3</div><div class="ex-info"><div class="ex-name">Aperturas Inclinadas</div><div class="ex-sub">Semi-sentado · Pecho superior</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">En la misma posición inclinada del press, abre y cierra los brazos en arco como en la apertura normal, sintiendo el estiramiento en la parte alta del pecho.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">40 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Mantén siempre un ligero doblez en el codo durante todo el movimiento.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">U4</div><div class="ex-info"><div class="ex-name">Pullover con Mancuerna</div><div class="ex-sub">Acostado · Pecho y dorsal</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado boca arriba, sostén una mancuerna con ambas manos sobre el pecho. Baja los brazos en arco hacia atrás de la cabeza sintiendo el estiramiento del pecho, y regresa.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">40 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Mantén un ligero doblez en los codos durante todo el recorrido.</div></div>
+    </div>
+  </div>
+
+  <!-- MIERCOLES: PECHO + EMPUJE -->
+  <div class="day-panel" id="w3-mie">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 4 min</div><div class="wm-list">
+      <div class="wm-item">Círculos de brazos, 30 seg</div>
+      <div class="wm-item">Flexiones lentas x 8</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">E1</div><div class="ex-info"><div class="ex-name">Flexión Diamante <span class="badge-nd">Sin mancuernas</span></div><div class="ex-sub">Manos juntas · Pecho interno y tríceps</div></div><div class="ex-pill"><div class="ep-main">3×10</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Coloca las manos juntas formando un diamante con los pulgares e índices bajo el pecho. Baja y sube manteniendo los codos cerca del cuerpo.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">10<small>Reps</small></div><div class="sp">50 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Es más exigente que la flexión normal — apoya las rodillas si lo necesitas.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">E2</div><div class="ex-info"><div class="ex-name">Press de Pecho Unilateral</div><div class="ex-sub">Tumbado · Pecho con enfoque en estabilidad</div></div><div class="ex-pill"><div class="ep-main">3×10</div><div class="ep-label">c/lado</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado, empuja una mancuerna a la vez mientras el otro brazo se mantiene quieto a los lados o sosteniendo otra mancuerna arriba. Esto exige más estabilidad del pecho y core.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">10<small>Reps c/lado</small></div><div class="sp">45 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Aprieta el abdomen para que la cadera no rote mientras empujas con un solo brazo.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">E3</div><div class="ex-info"><div class="ex-name">Fondos en Silla <span class="badge-nd">Sin mancuernas</span></div><div class="ex-sub">Con silla firme · Pecho bajo y tríceps</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Manos en el borde de la silla, piernas extendidas al frente. Baja flexionando los codos hacia atrás y empuja de vuelta arriba.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">50 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Inclina un poco el torso hacia adelante para involucrar más el pecho bajo.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">E4</div><div class="ex-info"><div class="ex-name">Flexiones a Ritmo Rápido <span class="badge-nd">Sin mancuernas</span></div><div class="ex-sub">En suelo · Potencia de pecho</div></div><div class="ex-pill"><div class="ep-main">3×10</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Flexiones normales pero empujando hacia arriba con más velocidad en la fase de subida, manteniendo el control en la bajada.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">10<small>Reps</small></div><div class="sp">45 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Si tu nivel lo permite, intenta una pequeña separación de las manos del piso en la parte más rápida.</div></div>
+    </div>
+  </div>
+
+  <!-- JUEVES: VOLUMEN -->
+  <div class="day-panel" id="w3-jue">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 4 min</div><div class="wm-list">
+      <div class="wm-item">Círculos de brazos, 30 seg</div>
+      <div class="wm-item">Apertura de pecho de pie, 30 seg</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">V1</div><div class="ex-info"><div class="ex-name">Press de Pecho Tempo Lento</div><div class="ex-sub">Tumbado · Pecho bajo tensión</div></div><div class="ex-pill"><div class="ep-main">4×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Press de pecho normal, pero bajando las mancuernas durante 4 segundos completos antes de empujar hacia arriba.</div>
+      <div class="series-row"><div class="sp">4<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">50 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Usa un poco menos de peso que en tu press normal — el tiempo bajo tensión es lo que cuenta aquí.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">V2</div><div class="ex-info"><div class="ex-name">Aperturas con Pausa Arriba</div><div class="ex-sub">Tumbado · Pecho interno</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Haz la apertura normal, pero al juntar las mancuernas arriba mantén un apretón de 1-2 segundos antes de volver a abrir.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">40 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Esa pausa arriba es lo que más activa el pecho interno.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">V3</div><div class="ex-info"><div class="ex-name">Flexión con una Mano Elevada <span class="badge-nd">Sin mancuernas</span></div><div class="ex-sub">Una mano en libro o escalón · Pecho asimétrico</div></div><div class="ex-pill"><div class="ep-main">3×10</div><div class="ep-label">c/lado</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Coloca una mano sobre un libro grueso o escalón bajo y la otra en el piso. Haz la flexión y luego cambia de lado. Esto aumenta el rango de movimiento de un lado del pecho.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">10<small>Reps c/lado</small></div><div class="sp">45 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Mantén la cadera cuadrada — no dejes que gire hacia el lado más bajo.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">V4</div><div class="ex-info"><div class="ex-name">Pullover con Mancuerna</div><div class="ex-sub">Acostado · Pecho y dorsal</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado boca arriba, sostén una mancuerna con ambas manos sobre el pecho. Baja los brazos en arco hacia atrás de la cabeza y regresa.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">40 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Cierra el día estirando bien el pecho en cada repetición.</div></div>
+    </div>
+  </div>
+
+  <!-- VIERNES: CIRCUITO -->
+  <div class="day-panel" id="w3-vie">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Círculos de brazos, 1 min</div>
+      <div class="wm-item">Flexiones lentas x 8</div>
+    </div></div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">F1</div><div class="ex-info"><div class="ex-name">Fondos en Silla (repaso) <span class="badge-nd">Sin mancuernas</span></div><div class="ex-sub">Con silla firme · Pecho y tríceps</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Manos en el borde de la silla, piernas extendidas. Baja flexionando los codos hacia atrás y empuja de vuelta arriba.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">50 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Actívate bien aquí antes de entrar al circuito.</div></div>
+    </div>
+    <div class="circuit">
+      <div class="ct-head">🔥 Circuito de Pecho Completo</div>
+      <div class="ct-meta">4 rondas · descansa 45s entre ejercicios</div>
+      <div class="ct-items">
+        <div class="ct-row"><span>Flexiones de pecho — 12 reps</span><span class="ct-v">45 seg</span></div>
+        <div class="ct-row"><span>Press de pecho con mancuernas — 12 reps</span><span class="ct-v">45 seg</span></div>
+        <div class="ct-row"><span>Aperturas — 15 reps</span><span class="ct-v">45 seg</span></div>
+        <div class="ct-row"><span>Pullover con mancuerna — 12 reps</span><span class="ct-v">45 seg</span></div>
+      </div>
+      <div class="ct-note">Cierra la semana de pecho con este circuito completo, a tu ritmo pero sin cortar el esfuerzo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= SEMANA 4 — CARDIO ========================= -->
+<div class="week-section week-4" id="week-4">
+  <div class="week-head">
+    <div class="wh-icon">⚡</div>
+    <div class="wh-text">
+      <h2>Semana 4 — Cardio Quema-Grasa</h2>
+      <p>Circuitos de alta intensidad para acelerar la pérdida de grasa, con un repaso de ejercicios de brazo, abdomen y pecho de las semanas anteriores cada día.</p>
+      <div class="wh-chips"><span class="chip chip-a">Sin mancuernas (mayoría)</span><span class="chip">25–35 min</span></div>
+    </div>
+  </div>
+  <div class="day-tabs" data-week="week-4">
+    <button class="day-tab active" data-day="w4-lun">Lunes</button>
+    <button class="day-tab" data-day="w4-mar">Martes</button>
+    <button class="day-tab" data-day="w4-mie">Miércoles</button>
+    <button class="day-tab" data-day="w4-jue">Jueves</button>
+    <button class="day-tab" data-day="w4-vie">Viernes</button>
+  </div>
+
+  <!-- LUNES -->
+  <div class="day-panel active" id="w4-lun">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Trote suave en el lugar, 1 min</div>
+      <div class="wm-item">Jumping jacks suaves, 1 min</div>
+    </div></div>
+    <div class="circuit">
+      <div class="ct-head">🔥 HIIT de Apertura</div>
+      <div class="ct-meta">4 rondas · 40s trabajo / 20s descanso</div>
+      <div class="ct-items">
+        <div class="ct-row"><span>Jumping jacks</span><span class="ct-v">40 seg</span></div>
+        <div class="ct-row"><span>Mountain climbers</span><span class="ct-v">40 seg</span></div>
+        <div class="ct-row"><span>Burpees</span><span class="ct-v">40 seg</span></div>
+        <div class="ct-row"><span>Rodillas altas</span><span class="ct-v">40 seg</span></div>
+      </div>
+      <div class="ct-note">Mantén un ritmo alto durante todo el bloque de trabajo.</div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">R1</div><div class="ex-info"><div class="ex-name">Curl de Bíceps con Mancuernas <span class="badge-nd">Semana 1</span></div><div class="ex-sub">De pie · Repaso de brazo</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">De pie, codos pegados al cuerpo. Sube las mancuernas apretando el bíceps y baja despacio.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Usa un peso más ligero que en la semana 1 — hoy el enfoque es el cardio.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">R2</div><div class="ex-info"><div class="ex-name">Fondos en Silla <span class="badge-nd">Semana 1</span></div><div class="ex-sub">Con silla firme · Repaso de brazo</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Manos en el borde de la silla, baja flexionando los codos hacia atrás y empuja de vuelta arriba.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Mantén la espalda cerca de la silla durante todo el movimiento.</div></div>
+    </div>
+  </div>
+
+  <!-- MARTES -->
+  <div class="day-panel" id="w4-mar">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Trote suave en el lugar, 1 min</div>
+    </div></div>
+    <div class="circuit">
+      <div class="ct-head">🔥 Cardio Continuo</div>
+      <div class="ct-meta">1 bloque largo · 15–20 min</div>
+      <div class="ct-items">
+        <div class="ct-row"><span>Trote en el lugar o jumping jacks a ritmo moderado</span><span class="ct-v">60 seg</span></div>
+        <div class="ct-row"><span>Descanso caminando</span><span class="ct-v">30 seg</span></div>
+      </div>
+      <div class="ct-note">Repite este patrón de 60s/30s durante 15 a 20 minutos en total.</div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">R3</div><div class="ex-info"><div class="ex-name">Plancha <span class="badge-nd">Semana 2</span></div><div class="ex-sub">Isométrico · Repaso de abdomen</div></div><div class="ex-pill"><div class="ep-main">3×40s</div><div class="ep-label">series</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Apoyado en antebrazos y puntas de pie, cuerpo en línea recta de la cabeza a los talones.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">40 seg<small>Duración</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Respira de forma constante durante toda la plancha.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">R4</div><div class="ex-info"><div class="ex-name">Russian Twist con Mancuerna <span class="badge-nd">Semana 2</span></div><div class="ex-sub">Sentado · Repaso de abdomen</div></div><div class="ex-pill"><div class="ep-main">3×20</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Sentado con el torso inclinado hacia atrás, gira de lado a lado tocando el piso junto a la cadera con la mancuerna.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">20<small>Reps</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Mantén el abdomen apretado durante todo el giro.</div></div>
+    </div>
+  </div>
+
+  <!-- MIERCOLES -->
+  <div class="day-panel" id="w4-mie">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Sentadillas suaves, 1 min</div>
+      <div class="wm-item">Jumping jacks suaves, 1 min</div>
+    </div></div>
+    <div class="circuit">
+      <div class="ct-head">🔥 HIIT Full Body</div>
+      <div class="ct-meta">4 rondas · 40s trabajo / 20s descanso</div>
+      <div class="ct-items">
+        <div class="ct-row"><span>Sentadilla con salto</span><span class="ct-v">40 seg</span></div>
+        <div class="ct-row"><span>Burpees</span><span class="ct-v">40 seg</span></div>
+        <div class="ct-row"><span>Escaladores (mountain climbers)</span><span class="ct-v">40 seg</span></div>
+        <div class="ct-row"><span>Jumping jacks</span><span class="ct-v">40 seg</span></div>
+      </div>
+      <div class="ct-note">Si la sentadilla con salto es muy fuerte para tus rodillas, hazla sin salto.</div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">R5</div><div class="ex-info"><div class="ex-name">Flexiones de Pecho <span class="badge-nd">Semana 3</span></div><div class="ex-sub">En suelo · Repaso de pecho</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Manos un poco más anchas que los hombros, baja el pecho casi al piso y empuja de vuelta arriba.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Apoya las rodillas si lo necesitas después del circuito.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">R6</div><div class="ex-info"><div class="ex-name">Press de Pecho con Mancuernas <span class="badge-nd">Semana 3</span></div><div class="ex-sub">Tumbado · Repaso de pecho</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado, empuja las mancuernas hacia arriba desde la altura del pecho y baja con control.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">40 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Usa un peso cómodo — ya gastaste mucha energía en el circuito.</div></div>
+    </div>
+  </div>
+
+  <!-- JUEVES -->
+  <div class="day-panel" id="w4-jue">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Trote suave en el lugar, 1 min</div>
+      <div class="wm-item">Burpees lentos x 5</div>
+    </div></div>
+    <div class="circuit">
+      <div class="ct-head">🔥 Tabata</div>
+      <div class="ct-meta">3 bloques de 8 rondas · 20s trabajo / 10s descanso</div>
+      <div class="ct-items">
+        <div class="ct-row"><span>Burpees</span><span class="ct-v">20 seg</span></div>
+        <div class="ct-row"><span>Mountain climbers</span><span class="ct-v">20 seg</span></div>
+      </div>
+      <div class="ct-note">Alterna estos dos ejercicios 8 veces (4 min), descansa 1 min, y repite hasta completar 3 bloques.</div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">R7</div><div class="ex-info"><div class="ex-name">Curl Martillo <span class="badge-nd">Semana 1</span></div><div class="ex-sub">De pie · Repaso de brazo</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">De pie, palmas enfrentadas entre sí. Sube las mancuernas y baja despacio.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Movimiento controlado, aunque sientas los brazos cansados del tabata.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">R8</div><div class="ex-info"><div class="ex-name">Plancha con Toque de Hombro <span class="badge-nd">Semana 2</span></div><div class="ex-sub">Posición de plancha · Repaso de abdomen</div></div><div class="ex-pill"><div class="ep-main">3×20</div><div class="ep-label">toques</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">En plancha alta, toca un hombro con la mano contraria y regresa, alternando lados sin mover mucho la cadera.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">20<small>Toques</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Abre un poco más los pies para mantener el equilibrio.</div></div>
+    </div>
+  </div>
+
+  <!-- VIERNES -->
+  <div class="day-panel" id="w4-vie">
+    <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
+      <div class="wm-item">Trote suave en el lugar, 1 min</div>
+      <div class="wm-item">Jumping jacks suaves, 1 min</div>
+    </div></div>
+    <div class="circuit">
+      <div class="ct-head">🔥 Circuito Final de Quema Total</div>
+      <div class="ct-meta">5 rondas · 45s trabajo / 15s descanso</div>
+      <div class="ct-items">
+        <div class="ct-row"><span>Jumping jacks</span><span class="ct-v">45 seg</span></div>
+        <div class="ct-row"><span>Sentadilla con salto</span><span class="ct-v">45 seg</span></div>
+        <div class="ct-row"><span>Mountain climbers</span><span class="ct-v">45 seg</span></div>
+        <div class="ct-row"><span>Burpees</span><span class="ct-v">45 seg</span></div>
+        <div class="ct-row"><span>Escalador lateral</span><span class="ct-v">45 seg</span></div>
+      </div>
+      <div class="ct-note">Cierra el mes con todo tu esfuerzo — es el circuito más completo del plan.</div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">R9</div><div class="ex-info"><div class="ex-name">Flexiones de Pecho <span class="badge-nd">Semana 3</span></div><div class="ex-sub">En suelo · Repaso de pecho</div></div><div class="ex-pill"><div class="ep-main">3×15</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Manos un poco más anchas que los hombros, baja el pecho casi al piso y empuja de vuelta arriba.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">15<small>Reps</small></div><div class="sp">35 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Termina con buena técnica aunque estés cansado.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">R10</div><div class="ex-info"><div class="ex-name">Crunch Abdominal <span class="badge-nd">Semana 2</span></div><div class="ex-sub">En suelo · Repaso de abdomen</div></div><div class="ex-pill"><div class="ep-main">3×20</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Acostado con rodillas dobladas, sube los hombros del piso contrayendo el abdomen y baja con control.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">20<small>Reps</small></div><div class="sp">30 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Un buen cierre de mes — la próxima semana puedes repetir el plan desde la semana 1 con más peso.</div></div>
+    </div>
+    <div class="info-box"><strong>Siguiente mes:</strong> repite el ciclo completo (semanas 1 a 4) aumentando un poco el peso de las mancuernas o las repeticiones en los ejercicios que ya domines. Esa progresión gradual es la que da resultados visibles en 2 meses o más.</div>
+  </div>
+</div>
+
+<button class="theme-toggle" id="themeToggle" type="button">Modo oscuro</button>
+
+<script>
+/* ---------------- NAVIGATION ---------------- */
+const weekIds = ['week-1','week-2','week-3','week-4'];
+function selectWeek(weekId){
+  weekIds.forEach(w => document.getElementById(w).classList.remove('active'));
+  document.querySelectorAll('.week-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(weekId).classList.add('active');
+  document.querySelector('.week-tab[data-week="'+weekId+'"]').classList.add('active');
+  const firstDayTab = document.querySelector('.day-tabs[data-week="'+weekId+'"] .day-tab');
+  if(firstDayTab){ selectDay(weekId, firstDayTab.dataset.day); }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function selectDay(weekId, dayId){
+  const section = document.getElementById(weekId);
+  section.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+  section.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(dayId).classList.add('active');
+  section.querySelector('.day-tab[data-day="'+dayId+'"]').classList.add('active');
+}
+document.querySelectorAll('.week-tab').forEach(btn=>{
+  btn.addEventListener('click', ()=> selectWeek(btn.dataset.week));
+});
+document.querySelectorAll('.day-tab').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const section = btn.closest('.week-section');
+    selectDay(section.id, btn.dataset.day);
+  });
+});
+function toggleEx(card){
+  const panel = card.closest('.day-panel');
+  panel.querySelectorAll('.ex-card.open').forEach(c => { if(c !== card) c.classList.remove('open'); });
+  card.classList.toggle('open');
+}
+
+/* ---------------- PROGRESS (checkboxes, saved per visitor) ---------------- */
+const STORAGE_KEY = 'plan-mensual-progress-v1';
+let progress = {};
+try{ const raw = localStorage.getItem(STORAGE_KEY); progress = raw ? JSON.parse(raw) : {}; }catch(e){ progress = {}; }
+function saveProgress(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }catch(e){} }
+function updateProgress(panelId){
+  const panel = document.getElementById(panelId);
+  const cards = panel.querySelectorAll('.ex-card');
+  if(cards.length === 0) return;
+  let done = 0;
+  cards.forEach(c => { if(c.classList.contains('done')) done++; });
+  const fill = panel.querySelector('.progress-fill');
+  const label = panel.querySelector('.progress-label');
+  if(fill) fill.style.width = (done/cards.length*100)+'%';
+  if(label) label.textContent = done+' / '+cards.length;
+}
+document.querySelectorAll('.day-panel').forEach(panel=>{
+  const cards = panel.querySelectorAll('.ex-card');
+  if(cards.length === 0) return;
+  const bar = document.createElement('div');
+  bar.className = 'progress-row';
+  bar.innerHTML = '<div class="progress-track"><div class="progress-fill"></div></div><div class="progress-label">0 / '+cards.length+'</div>';
+  const firstItem = panel.querySelector('.ex-card, .circuit');
+  panel.insertBefore(bar, firstItem);
+});
+document.querySelectorAll('.ex-card').forEach(card=>{
+  const panel = card.closest('.day-panel');
+  const numEl = card.querySelector('.ex-num');
+  const key = panel.id + '-' + (numEl ? numEl.textContent.trim() : card.querySelector('.ex-name').textContent.trim());
+  if(progress[key]){ card.classList.add('done'); }
+  const arrow = card.querySelector('.ex-arrow');
+  const check = document.createElement('button');
+  check.type = 'button';
+  check.className = 'ex-check' + (progress[key] ? ' checked' : '');
+  check.setAttribute('aria-label','Marcar ejercicio completado');
+  check.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12l5 5L20 6"/></svg>';
+  check.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    progress[key] = !progress[key];
+    saveProgress();
+    card.classList.toggle('done', !!progress[key]);
+    check.classList.toggle('checked', !!progress[key]);
+    updateProgress(panel.id);
+  });
+  arrow.parentNode.insertBefore(check, arrow);
+});
+weekIds.forEach(w=>{
+  document.querySelectorAll('#'+w+' .day-panel').forEach(p=> updateProgress(p.id));
+});
+
+/* ---------------- TIMERS ---------------- */
+let audioCtx = null;
+function playBeep(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === 'suspended'){ audioCtx.resume(); }
+    const now = audioCtx.currentTime;
+    [0, 0.18].forEach(offset=>{
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.value = 880;
+      gain.gain.setValueAtTime(0.0001, now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.35, now + offset + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.16);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now + offset); osc.stop(now + offset + 0.18);
+    });
+  }catch(e){}
+}
+function startCountdown(el, seconds, originalLabel, playSound){
+  if(el.dataset.running === '1') return;
+  let remaining = seconds;
+  el.dataset.running = '1';
+  el.classList.add('timer-active');
+  el.textContent = remaining+'s';
+  const iv = setInterval(()=>{
+    remaining -= 1;
+    if(remaining <= 0){
+      clearInterval(iv);
+      el.textContent = '✓ listo';
+      el.classList.remove('timer-active');
+      el.dataset.running = '0';
+      if(playSound){ playBeep(); }
+      setTimeout(()=>{ el.textContent = originalLabel; }, 1400);
+    } else { el.textContent = remaining+'s'; }
+  }, 1000);
+}
+document.querySelectorAll('.ex-card').forEach(card=>{
+  const sps = Array.from(card.querySelectorAll('.sp'));
+  const body = card.querySelector('.ex-body');
+  const btnRow = document.createElement('div');
+  btnRow.className = 'timer-row';
+  const durSp = sps.find(sp=>{ const s = sp.querySelector('small'); return s && /duraci[oó]n/i.test(s.textContent); });
+  if(durSp){
+    const seconds = parseInt(durSp.textContent);
+    if(!isNaN(seconds)){
+      const btn = document.createElement('button'); btn.type='button';
+      const label = '▶ Trabajo '+seconds+'s';
+      btn.className = 'timer-btn'; btn.textContent = label;
+      btn.addEventListener('click', (e)=>{ e.stopPropagation(); startCountdown(btn, seconds, label, true); });
+      btnRow.appendChild(btn);
+    }
+  }
+  const restSp = sps.find(sp=>{ const s = sp.querySelector('small'); return s && /descanso/i.test(s.textContent); });
+  if(restSp){
+    const seconds = parseInt(restSp.textContent);
+    if(!isNaN(seconds)){
+      const btn = document.createElement('button'); btn.type='button';
+      const label = '⏱ Descanso '+seconds+'s';
+      btn.className = 'timer-btn timer-btn-rest'; btn.textContent = label;
+      btn.addEventListener('click', (e)=>{ e.stopPropagation(); startCountdown(btn, seconds, label, false); });
+      btnRow.appendChild(btn);
+    }
+  }
+  if(btnRow.children.length){ body.appendChild(btnRow); }
+});
+document.querySelectorAll('.ct-row').forEach(row=>{
+  const label0 = row.querySelector('span:first-child');
+  const v = row.querySelector('.ct-v');
+  if(!v) return;
+  const seconds = parseInt(v.textContent);
+  if(isNaN(seconds)) return;
+  const label = v.textContent;
+  const isRest = label0 && /descanso/i.test(label0.textContent);
+  v.addEventListener('click', (e)=>{ e.stopPropagation(); startCountdown(v, seconds, label, !isRest); });
+});
+document.querySelectorAll('.ct-note').forEach(n=>{ n.textContent += ' Toca un tiempo del circuito para iniciar el cronómetro.'; });
+
+/* ---------------- THEME TOGGLE ---------------- */
+const themeBtn = document.getElementById('themeToggle');
+let savedTheme = null;
+try{ savedTheme = localStorage.getItem('plan-mensual-theme'); }catch(e){}
+if(savedTheme === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); themeBtn.textContent = 'Modo claro'; }
+else if(savedTheme === 'light'){ document.documentElement.setAttribute('data-theme','light'); themeBtn.textContent = 'Modo oscuro'; }
+themeBtn.addEventListener('click', ()=>{
+  const goingDark = document.documentElement.getAttribute('data-theme') !== 'dark';
+  if(goingDark){
+    document.documentElement.setAttribute('data-theme','dark'); themeBtn.textContent = 'Modo claro';
+    try{ localStorage.setItem('plan-mensual-theme','dark'); }catch(e){}
+  } else {
+    document.documentElement.setAttribute('data-theme','light'); themeBtn.textContent = 'Modo oscuro';
+    try{ localStorage.setItem('plan-mensual-theme','light'); }catch(e){}
+  }
+});
+</script>
+</body>
+</html>
