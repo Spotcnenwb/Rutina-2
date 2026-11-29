@@ -7,37 +7,38 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f3f6f1;
+  --bg:#eaefe4;
   --card:#ffffff;
-  --surface:#e8ede4;
-  --border:#d7dfd1;
-  --ink:#15241b;
-  --ink2:#56655a;
-  --ink3:#93a28d;
-  --brazo:#c1440e;
-  --abdomen:#2f6690;
-  --pecho:#8e3b46;
-  --cardio:#c98a1a;
-  --dark-panel:#15241b;
+  --surface:#dde6d3;
+  --border:#b9c7ac;
+  --ink:#0f1c0c;
+  --ink2:#3d4a38;
+  --ink3:#6b7a63;
+  --brazo:#d6420f;
+  --abdomen:#15639e;
+  --pecho:#b01e3e;
+  --cardio:#dc8b00;
+  --espalda:#6b35b8;
+  --dark-panel:#101c0d;
 }
 :root[data-theme="dark"]{
-  --bg:#12181a;
-  --card:#1b2422;
-  --surface:#232e2b;
-  --border:#303d38;
-  --ink:#eef2ec;
-  --ink2:#b7c2b8;
-  --ink3:#7f9185;
+  --bg:#0e1512;
+  --card:#1a2420;
+  --surface:#223028;
+  --border:#39493f;
+  --ink:#f3f6ee;
+  --ink2:#c3d0c3;
+  --ink3:#8aa08c;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#12181a;
-    --card:#1b2422;
-    --surface:#232e2b;
-    --border:#303d38;
-    --ink:#eef2ec;
-    --ink2:#b7c2b8;
-    --ink3:#7f9185;
+    --bg:#0e1512;
+    --card:#1a2420;
+    --surface:#223028;
+    --border:#39493f;
+    --ink:#f3f6ee;
+    --ink2:#c3d0c3;
+    --ink3:#8aa08c;
   }
 }
 *{ box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
@@ -56,7 +57,7 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
 .mh-tag{ display:inline-block; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:rgba(255,255,255,0.45); background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); padding:0.35rem 0.8rem; border-radius:99px; margin-bottom:1rem; position:relative; }
 .masthead h1{ font-size:2.3rem; font-weight:700; line-height:1.05; position:relative; }
 .masthead p{ color:rgba(255,255,255,0.55); font-size:0.86rem; margin-top:0.7rem; max-width:46ch; line-height:1.6; position:relative; }
-.mh-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:0.6rem; margin-top:1.4rem; position:relative; }
+.mh-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:0.6rem; margin-top:1.4rem; position:relative; }
 .mh-stat{ background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:0.6rem 0.4rem; text-align:center; }
 .mh-stat b{ display:block; font-size:1.15rem; }
 .mh-stat span{ display:block; font-size:0.56rem; text-transform:uppercase; letter-spacing:0.04em; color:rgba(255,255,255,0.4); margin-top:0.15rem; line-height:1.3; }
@@ -71,6 +72,7 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
 .week-tab.wt-brazo.active{ background:var(--brazo); border-color:var(--brazo); }
 .week-tab.wt-abdomen.active{ background:var(--abdomen); border-color:var(--abdomen); }
 .week-tab.wt-pecho.active{ background:var(--pecho); border-color:var(--pecho); }
+.week-tab.wt-espalda.active{ background:var(--espalda); border-color:var(--espalda); }
 .week-tab.wt-cardio.active{ background:var(--cardio); border-color:var(--cardio); }
 .week-tab.active .wt-n{ color:rgba(255,255,255,0.65); }
 
@@ -80,15 +82,16 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
 .week-section.week-1{ --accent-current: var(--brazo); }
 .week-section.week-2{ --accent-current: var(--abdomen); }
 .week-section.week-3{ --accent-current: var(--pecho); }
-.week-section.week-4{ --accent-current: var(--cardio); }
+.week-section.week-4{ --accent-current: var(--espalda); }
+.week-section.week-5{ --accent-current: var(--cardio); }
 
 .week-head{ padding:1.3rem 1.25rem 0.5rem; display:flex; align-items:center; gap:1rem; max-width:640px; margin:0 auto; }
 .wh-icon{ width:52px; height:52px; border-radius:15px; background:var(--accent-current); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
 .wh-text h2{ font-size:1.25rem; }
 .wh-text p{ font-size:0.82rem; color:var(--ink2); margin-top:0.2rem; line-height:1.5; }
 .wh-chips{ display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.5rem; }
-.chip{ font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; padding:0.25rem 0.6rem; border-radius:6px; background:var(--surface); color:var(--ink2); }
-.chip.chip-a{ background:color-mix(in srgb, var(--accent-current) 16%, white); color:var(--accent-current); }
+.chip{ font-size:0.62rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; padding:0.28rem 0.65rem; border-radius:6px; background:var(--surface); color:var(--ink2); border:1px solid var(--border); }
+.chip.chip-a{ background:var(--accent-current); color:#fff; border-color:var(--accent-current); }
 
 /* DAY TABS */
 .day-tabs{ display:flex; gap:0.5rem; padding:0.9rem 1.25rem; overflow-x:auto; max-width:640px; margin:0 auto; scrollbar-width:none; }
@@ -114,8 +117,8 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
 .progress-label{ font-size:0.72rem; color:var(--ink3); flex:none; min-width:52px; text-align:right; font-weight:600; }
 
 /* EXERCISE CARD (ticket style) */
-.ex-card{ background:var(--card); border:1.5px solid var(--border); border-left:5px solid var(--accent-current); border-radius:14px; margin-bottom:0.75rem; overflow:hidden; }
-.ex-card.open{ box-shadow:0 4px 18px rgba(0,0,0,0.08); }
+.ex-card{ background:var(--card); border:1.5px solid var(--border); border-left:5px solid var(--accent-current); border-radius:14px; margin-bottom:0.75rem; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+.ex-card.open{ box-shadow:0 6px 20px rgba(0,0,0,0.12); }
 .ex-top{ display:flex; align-items:flex-start; gap:0.8rem; padding:0.95rem 1rem; cursor:pointer; user-select:none; }
 .ex-num{ width:38px; height:38px; border-radius:10px; background:var(--surface); color:var(--accent-current); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk'; font-weight:700; font-size:0.74rem; flex-shrink:0; }
 .ex-info{ flex:1; min-width:0; }
@@ -181,13 +184,12 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
 
 <header class="masthead">
   <div class="mh-tag">🏠 En Casa · Solo Mancuernas · Nivel Intermedio</div>
-  <h1>Plan de 4 Semanas</h1>
-  <p>Brazo, abdomen, pecho y cardio quema-grasa, uno por semana. De lunes a viernes, con ejercicios variados pensados para notar resultados en al menos 2 meses de constancia.</p>
+  <h1>Plan de 5 Semanas</h1>
+  <p>Brazo, abdomen, pecho, espalda y cardio quema-grasa, uno por semana. De lunes a viernes, con ejercicios variados en cada día.</p>
   <div class="mh-stats">
-    <div class="mh-stat"><b>4</b><span>Semanas</span></div>
+    <div class="mh-stat"><b>5</b><span>Semanas</span></div>
     <div class="mh-stat"><b>5</b><span>Días/<br>semana</span></div>
-    <div class="mh-stat"><b>2+</b><span>Meses para<br>resultados</span></div>
-    <div class="mh-stat"><b>0</b><span>Barra para<br>colgarse</span></div>
+    <div class="mh-stat"><b>5</b><span>Grupos<br>musculares</span></div>
   </div>
 </header>
 
@@ -195,7 +197,8 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
   <button class="week-tab wt-brazo active" data-week="week-1"><span class="wt-n">Semana 1</span><b>💪 Brazo</b></button>
   <button class="week-tab wt-abdomen" data-week="week-2"><span class="wt-n">Semana 2</span><b>🔥 Abdomen</b></button>
   <button class="week-tab wt-pecho" data-week="week-3"><span class="wt-n">Semana 3</span><b>🏋️ Pecho</b></button>
-  <button class="week-tab wt-cardio" data-week="week-4"><span class="wt-n">Semana 4</span><b>⚡ Cardio</b></button>
+  <button class="week-tab wt-espalda" data-week="week-4"><span class="wt-n">Semana 4</span><b>🦅 Espalda</b></button>
+  <button class="week-tab wt-cardio" data-week="week-5"><span class="wt-n">Semana 5</span><b>⚡ Cardio</b></button>
 </nav>
 
 <!-- ========================= SEMANA 1 — BRAZO ========================= -->
@@ -243,6 +246,11 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
       <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps c/brazo</small></div><div class="sp">40 seg<small>Descanso</small></div></div>
       <div class="ex-tip"><strong>Tip:</strong> Aprieta fuerte arriba 1 segundo antes de bajar.</div></div>
     </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">B5</div><div class="ex-info"><div class="ex-name">Curl Araña (Spider Curl)</div><div class="ex-sub">Recostado sobre un respaldo inclinado · Bíceps corto</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">s×reps</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Recuéstate boca abajo sobre el respaldo de un sillón inclinado o una superficie firme, dejando los brazos colgar hacia el piso. Haz el curl sin poder balancear el cuerpo, solo con el bíceps.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">40 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Al quitar el balanceo del cuerpo, este curl aísla mucho más el bíceps.</div></div>
+    </div>
   </div>
 
   <!-- MARTES: TRICEPS -->
@@ -271,6 +279,11 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
       <div class="ex-body"><div class="ex-how">Manos en el borde de la silla, piernas extendidas al frente. Baja flexionando los codos hacia atrás y empuja de vuelta arriba.</div>
       <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps</small></div><div class="sp">50 seg<small>Descanso</small></div></div>
       <div class="ex-tip"><strong>Tip:</strong> Codos hacia atrás, no hacia los lados, para cuidar el hombro.</div></div>
+    </div>
+    <div class="ex-card" onclick="toggleEx(this)"><div class="ex-top"><div class="ex-num">T5</div><div class="ex-info"><div class="ex-name">Extensión de Tríceps Unilateral</div><div class="ex-sub">De pie · Tríceps aislado</div></div><div class="ex-pill"><div class="ep-main">3×12</div><div class="ep-label">c/brazo</div></div><div class="ex-arrow">▼</div></div>
+      <div class="ex-body"><div class="ex-how">Sostén una mancuerna con una mano detrás de la cabeza, codo apuntando al techo. Extiende el brazo hacia arriba y baja controlando el peso, luego cambia de brazo.</div>
+      <div class="series-row"><div class="sp">3<small>Series</small></div><div class="sp">12<small>Reps c/brazo</small></div><div class="sp">40 seg<small>Descanso</small></div></div>
+      <div class="ex-tip"><strong>Tip:</strong> Usa la mano libre para sujetar el codo y que no se abra hacia afuera.</div></div>
     </div>
   </div>
 
@@ -666,26 +679,26 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
   </div>
 </div>
 
-<!-- ========================= SEMANA 4 — CARDIO ========================= -->
-<div class="week-section week-4" id="week-4">
+<!-- ========================= SEMANA 5 — CARDIO ========================= -->
+<div class="week-section week-5" id="week-5">
   <div class="week-head">
     <div class="wh-icon">⚡</div>
     <div class="wh-text">
-      <h2>Semana 4 — Cardio Quema-Grasa</h2>
+      <h2>Semana 5 — Cardio Quema-Grasa</h2>
       <p>Circuitos de alta intensidad para acelerar la pérdida de grasa, con un repaso de ejercicios de brazo, abdomen y pecho de las semanas anteriores cada día.</p>
       <div class="wh-chips"><span class="chip chip-a">Sin mancuernas (mayoría)</span><span class="chip">25–35 min</span></div>
     </div>
   </div>
-  <div class="day-tabs" data-week="week-4">
-    <button class="day-tab active" data-day="w4-lun">Lunes</button>
-    <button class="day-tab" data-day="w4-mar">Martes</button>
-    <button class="day-tab" data-day="w4-mie">Miércoles</button>
-    <button class="day-tab" data-day="w4-jue">Jueves</button>
-    <button class="day-tab" data-day="w4-vie">Viernes</button>
+  <div class="day-tabs" data-week="week-5">
+    <button class="day-tab active" data-day="w5-lun">Lunes</button>
+    <button class="day-tab" data-day="w5-mar">Martes</button>
+    <button class="day-tab" data-day="w5-mie">Miércoles</button>
+    <button class="day-tab" data-day="w5-jue">Jueves</button>
+    <button class="day-tab" data-day="w5-vie">Viernes</button>
   </div>
 
   <!-- LUNES -->
-  <div class="day-panel active" id="w4-lun">
+  <div class="day-panel active" id="w5-lun">
     <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
       <div class="wm-item">Trote suave en el lugar, 1 min</div>
       <div class="wm-item">Jumping jacks suaves, 1 min</div>
@@ -714,7 +727,7 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
   </div>
 
   <!-- MARTES -->
-  <div class="day-panel" id="w4-mar">
+  <div class="day-panel" id="w5-mar">
     <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
       <div class="wm-item">Trote suave en el lugar, 1 min</div>
     </div></div>
@@ -740,7 +753,7 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
   </div>
 
   <!-- MIERCOLES -->
-  <div class="day-panel" id="w4-mie">
+  <div class="day-panel" id="w5-mie">
     <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
       <div class="wm-item">Sentadillas suaves, 1 min</div>
       <div class="wm-item">Jumping jacks suaves, 1 min</div>
@@ -769,7 +782,7 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
   </div>
 
   <!-- JUEVES -->
-  <div class="day-panel" id="w4-jue">
+  <div class="day-panel" id="w5-jue">
     <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
       <div class="wm-item">Trote suave en el lugar, 1 min</div>
       <div class="wm-item">Burpees lentos x 5</div>
@@ -796,7 +809,7 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
   </div>
 
   <!-- VIERNES -->
-  <div class="day-panel" id="w4-vie">
+  <div class="day-panel" id="w5-vie">
     <div class="warmup"><div class="wm-head">⚡ Calentamiento — 3 min</div><div class="wm-list">
       <div class="wm-item">Trote suave en el lugar, 1 min</div>
       <div class="wm-item">Jumping jacks suaves, 1 min</div>
@@ -831,7 +844,7 @@ h1,h2,h3,b.disp{ font-family:'Space Grotesk', sans-serif; }
 
 <script>
 /* ---------------- NAVIGATION ---------------- */
-const weekIds = ['week-1','week-2','week-3','week-4'];
+const weekIds = ['week-1','week-2','week-3','week-4','week-5'];
 function selectWeek(weekId){
   weekIds.forEach(w => document.getElementById(w).classList.remove('active'));
   document.querySelectorAll('.week-tab').forEach(b => b.classList.remove('active'));
